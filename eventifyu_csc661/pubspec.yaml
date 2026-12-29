@@ -1,0 +1,61 @@
+name: eventifyu
+description: "EventifyU - Personalized campus event recommendations and smart timetable generation (CSC661)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management (CSC661: Provider / ChangeNotifier)
+  provider: ^6.1.2
+
+  # Firebase (carried over from CSC660)
+  firebase_core: ^3.8.1
+  firebase_auth: ^5.3.4
+  cloud_firestore: ^5.6.0
+  firebase_messaging: ^15.1.6
+
+  # Notifications
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+  flutter_timezone: ^3.0.1
+
+  # CSC661: device sensor (GPS)
+  geolocator: ^13.0.2
+  url_launcher: ^6.3.1
+
+  # CSC661: Google Calendar API
+  google_sign_in: ^6.2.2
+  googleapis: ^13.2.0
+  extension_google_sign_in_as_googleapis_auth: ^2.0.12
+
+  # QR (carried over from CSC660)
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^6.0.2
+
+  # Export (carried over from CSC660)
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  csv: ^6.0.0
+  share_plus: ^10.1.2
+  path_provider: ^2.1.5
+
+  # UI / utilities
+  google_fonts: ^6.2.1
+  intl: ^0.19.0
+  shared_preferences: ^2.3.3
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

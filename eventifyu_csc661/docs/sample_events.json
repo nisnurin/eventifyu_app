@@ -1,0 +1,30 @@
+{
+  "_comment": "Sample documents for events/. Replace latitude/longitude with real campus venues (use the organizer form's 'Use my current location' while standing at the venue) and set startTime/endTime to FUTURE dates. Easiest way to load: create them through the organizer account in the app.",
+  "events": [
+    {
+      "title": "Sukan UiTM Terengganu 2026",
+      "category": "Sports",
+      "tags": ["Football", "Futsal", "Running"],
+      "venueName": "UiTM Dungun",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "startTime": "<future date> 08:00",
+      "endTime": "<same date> 17:00",
+      "capacity": 200,
+      "organizerName": "Jawatankuasa Sukan Pelajar"
+    },
+    {
+      "title": "EventifyU Tech Summit",
+      "category": "Academic",
+      "tags": ["Coding", "AI", "Robotics"],
+      "venueName": "Dewan Lestari",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "startTime": "<future date> 09:00",
+      "endTime": "<same date> 12:00",
+      "capacity": 3,
+      "organizerName": "Computer Science Club"
+    }
+  ],
+  "tip": "Set capacity to 1-3 on one event to test the waiting list quickly."
+}
