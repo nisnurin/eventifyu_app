@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/routes.dart';
@@ -37,7 +37,9 @@ class ProfileTab extends StatelessWidget {
                 radius: 32,
                 backgroundColor: AppColors.primary,
                 child: Text(
-                  user.displayName.isEmpty ? '?' : user.displayName[0].toUpperCase(),
+                  user.displayName.isEmpty
+                      ? '?'
+                      : user.displayName[0].toUpperCase(),
                   style: AppText.headline.copyWith(color: AppColors.onPrimary),
                 ),
               ),
@@ -104,7 +106,8 @@ class ProfileTab extends StatelessWidget {
                 final ok = await confirmDialog(
                   context,
                   title: 'Sign out?',
-                  message: 'You will need to sign in again to see your tickets.',
+                  message:
+                      'You will need to sign in again to see your tickets.',
                   confirmLabel: 'Sign out',
                   isDestructive: true,
                 );
@@ -119,7 +122,8 @@ class ProfileTab extends StatelessWidget {
 }
 
 class _NavTile extends StatelessWidget {
-  const _NavTile({required this.icon, required this.label, required this.onTap});
+  const _NavTile(
+      {required this.icon, required this.label, required this.onTap});
 
   final IconData icon;
   final String label;

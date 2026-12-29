@@ -46,7 +46,8 @@ class ReportExportService {
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/${_safeName(event.title)}.csv');
     await file.writeAsString(csv);
-    await Share.shareXFiles([XFile(file.path)], subject: '${event.title} attendance');
+    await Share.shareXFiles([XFile(file.path)],
+        subject: '${event.title} attendance');
   }
 
   Future<void> sharePdf(EventModel event, List<Registration> regs) async {
@@ -64,7 +65,8 @@ class ReportExportService {
         pageFormat: PdfPageFormat.a4,
         build: (_) => [
           pw.Text('Attendance Report',
-              style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold)),
+              style: const pw.TextStyle(
+                  fontSize: 22, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
           pw.Text(event.title, style: const pw.TextStyle(fontSize: 14)),
           pw.Text(
@@ -78,7 +80,8 @@ class ReportExportService {
           pw.TableHelper.fromTextArray(
             headers: _header,
             data: _rows(regs),
-            headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
+            headerStyle: const pw.TextStyle(
+                fontWeight: pw.FontWeight.bold, fontSize: 10),
             cellStyle: const pw.TextStyle(fontSize: 10),
             headerDecoration:
                 const pw.BoxDecoration(color: PdfColor.fromInt(0xFFF1EBFF)),

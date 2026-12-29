@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -84,8 +84,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, AppSpacing.lg),
               decoration: const BoxDecoration(
                 color: AppColors.primary,
-                borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(AppRadius.xl + 8)),
+                borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(AppRadius.xl + 8)),
               ),
               child: SafeArea(
                 top: false,
@@ -98,7 +98,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const SizedBox(height: AppSpacing.md),
                     Text(page.body,
                         textAlign: TextAlign.center,
-                        style: AppText.body.copyWith(color: AppColors.onPrimary)),
+                        style:
+                            AppText.body.copyWith(color: AppColors.onPrimary)),
                     const SizedBox(height: AppSpacing.lg),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -112,7 +113,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             decoration: BoxDecoration(
                               color: i == _index
                                   ? AppColors.onPrimary
-                                  : AppColors.onPrimary.withOpacity(0.35),
+                                  : AppColors.onPrimary.withValues(alpha: 0.35),
                               borderRadius: AppRadius.pill,
                             ),
                           ),

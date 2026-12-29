@@ -76,6 +76,8 @@ class NotificationService {
       '${event.venueName} - starts in 1 hour',
       tz.TZDateTime.from(when, tz.local),
       _details,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }

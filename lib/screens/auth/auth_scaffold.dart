@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -89,8 +89,8 @@ class GoogleSignInSection extends StatelessWidget {
                 // Stand-in glyph. Replace with the official Google "G" asset
                 // to follow Google's branding guidelines.
                 Text('G',
-                    style: AppText.title
-                        .copyWith(color: const Color(0xFF4285F4))),
+                    style:
+                        AppText.title.copyWith(color: const Color(0xFF4285F4))),
                 const SizedBox(width: AppSpacing.md),
                 Text(label, style: AppText.subtitle),
               ],

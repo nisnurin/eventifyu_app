@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../algorithms/recommendation_engine.dart';
 import '../core/theme/app_colors.dart';
@@ -43,7 +43,8 @@ class EventCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              EventThumbnail(category: event.category, imageUrl: event.imageUrl),
+              EventThumbnail(
+                  category: event.category, imageUrl: event.imageUrl),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -56,7 +57,8 @@ class EventCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${AppFormat.date(event.startTime)}  -  ${AppFormat.time(event.startTime)}',
-                      style: AppText.caption.copyWith(color: AppColors.primaryDark),
+                      style: AppText.caption
+                          .copyWith(color: AppColors.primaryDark),
                     ),
                     const SizedBox(height: 2),
                     Text(venueLine,
@@ -145,7 +147,8 @@ class RecommendedEventCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${AppFormat.date(e.startTime)}  -  ${AppFormat.time(e.startTime)}',
-                    style: AppText.caption.copyWith(color: AppColors.primaryDark),
+                    style:
+                        AppText.caption.copyWith(color: AppColors.primaryDark),
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(

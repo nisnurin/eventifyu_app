@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
@@ -86,7 +86,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
     if (event == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.event_busy, title: 'Event not found'),
+        body:
+            const EmptyState(icon: Icons.event_busy, title: 'Event not found'),
       );
     }
 
@@ -181,7 +182,8 @@ class _ResultBanner extends StatelessWidget {
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Text(result.message,
-                style: AppText.subtitle.copyWith(color: Colors.white, fontSize: 16)),
+                style: AppText.subtitle
+                    .copyWith(color: Colors.white, fontSize: 16)),
           ),
         ],
       ),

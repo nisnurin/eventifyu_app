@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -99,7 +99,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
               validator: Validators.password,
             ),
             const SizedBox(height: AppSpacing.xl),
-            AppButton(label: 'Create account', isLoading: busy, onPressed: _submit),
+            AppButton(
+                label: 'Create account', isLoading: busy, onPressed: _submit),
             const SizedBox(height: AppSpacing.lg),
             GoogleSignInSection(
               label: 'Sign up with Google',

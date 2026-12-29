@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Firestore collection names in ONE place (DRY: no string typos across services).
 class FirestorePaths {

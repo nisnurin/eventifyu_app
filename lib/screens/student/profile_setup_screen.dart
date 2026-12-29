@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -89,7 +89,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: !widget.isInitialSetup,
-        title: Text(widget.isInitialSetup ? 'Set up your profile' : 'Edit profile'),
+        title: Text(
+            widget.isInitialSetup ? 'Set up your profile' : 'Edit profile'),
       ),
       body: Form(
         key: _formKey,
@@ -133,7 +134,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             Text('Faculty', style: AppText.subtitle.copyWith(fontSize: 13)),
             const SizedBox(height: AppSpacing.sm - 2),
             DropdownButtonFormField<String>(
-              value: _faculty,
+              initialValue: _faculty,
               hint: const Text('Select faculty'),
               items: [
                 for (final f in Faculties.list)
@@ -144,7 +145,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             ),
             const SizedBox(height: AppSpacing.xl),
             const SectionHeader('Your interests',
-                subtitle: 'Pick all that apply - strongest signal for matching'),
+                subtitle:
+                    'Pick all that apply - strongest signal for matching'),
             MultiChipSelector(
               options: Interests.list,
               selected: _interests,

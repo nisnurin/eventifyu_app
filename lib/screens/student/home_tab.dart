@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -109,11 +109,15 @@ class HomeTab extends StatelessWidget {
                 ),
                 Expanded(
                   child: ChipRow(
-                    options: const [EventCategories.all, ...EventCategories.list],
+                    options: const [
+                      EventCategories.all,
+                      ...EventCategories.list
+                    ],
                     selected: events.category,
                     onSelected: events.setCategory,
-                    iconFor: (c) =>
-                        c == EventCategories.all ? null : EventCategories.iconFor(c),
+                    iconFor: (c) => c == EventCategories.all
+                        ? null
+                        : EventCategories.iconFor(c),
                   ),
                 ),
               ],
@@ -164,12 +168,13 @@ class HomeTab extends StatelessWidget {
                   itemBuilder: (_, i) {
                     final e = list[i];
                     final reg = regs.forEvent(e.id);
-                    final active = reg != null && reg.status != RegistrationStatus.cancelled;
+                    final active = reg != null &&
+                        reg.status != RegistrationStatus.cancelled;
                     return EventCard(
                       event: e,
                       distanceKm: location.distanceKmTo(e),
                       badge: active
-                          ? StatusBadge.registration(reg!.status)
+                          ? StatusBadge.registration(reg.status)
                           : StatusBadge.capacity(e),
                       onTap: () => Navigator.pushNamed(
                           context, AppRoutes.eventDetail,
@@ -196,10 +201,10 @@ class _RecommendedSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
+        const Padding(
+          padding: EdgeInsets.fromLTRB(
               AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, 0),
-          child: const SectionHeader('Recommended for you',
+          child: SectionHeader('Recommended for you',
               subtitle: 'Ranked by your interests, categories and history'),
         ),
         SizedBox(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/routes.dart';
@@ -81,14 +81,15 @@ class _EventManageScreenState extends State<EventManageScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final event =
-        context.select<EventProvider, EventModel?>((p) => p.byId(widget.eventId));
+    final event = context
+        .select<EventProvider, EventModel?>((p) => p.byId(widget.eventId));
     final busy = context.select<OrganizerProvider, bool>((p) => p.isBusy);
 
     if (event == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.event_busy, title: 'Event not found'),
+        body:
+            const EmptyState(icon: Icons.event_busy, title: 'Event not found'),
       );
     }
 
@@ -115,18 +116,23 @@ class _EventManageScreenState extends State<EventManageScreen> {
           if (!snapshot.hasData) return const LoadingView();
 
           final all = snapshot.data!;
-          _latest = all.where((r) => r.status != RegistrationStatus.cancelled).toList();
+          _latest = all
+              .where((r) => r.status != RegistrationStatus.cancelled)
+              .toList();
 
-          final registered =
-              all.where((r) => r.status == RegistrationStatus.registered).length;
-          final waiting =
-              all.where((r) => r.status == RegistrationStatus.waitlisted).length;
+          final registered = all
+              .where((r) => r.status == RegistrationStatus.registered)
+              .length;
+          final waiting = all
+              .where((r) => r.status == RegistrationStatus.waitlisted)
+              .length;
           final attended =
               all.where((r) => r.status == RegistrationStatus.attended).length;
           final confirmed = registered + attended;
           final rate = confirmed == 0 ? 0.0 : attended / confirmed;
 
-          final list = [..._latest]..sort((a, b) => a.userName.compareTo(b.userName));
+          final list = [..._latest]
+            ..sort((a, b) => a.userName.compareTo(b.userName));
 
           return ListView(
             padding: const EdgeInsets.all(AppSpacing.lg),

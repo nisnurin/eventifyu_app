@@ -32,7 +32,7 @@ enum RegistrationStatus {
 }
 
 /// One student's registration for one event.
-/// Document ID = "<eventId>_<userId>" so a student can never register twice
+/// Document ID = `<eventId>_<userId>` so a student can never register twice
 /// (the ID itself enforces uniqueness).
 ///
 /// Q&A: "Why copy event/user fields into the registration?"

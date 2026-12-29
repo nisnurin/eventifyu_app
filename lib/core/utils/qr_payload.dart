@@ -3,7 +3,7 @@ import 'dart:math';
 import '../constants/app_constants.dart';
 
 /// What is stored inside a student's attendance QR code:
-///   eventifyu:v1:<eventId>:<userId>:<secretToken>
+///   `eventifyu:v1:<eventId>:<userId>:<secretToken>`
 ///
 /// The secret token is generated when the student registers and stored in the
 /// registration document. The organizer app re-checks it, so a QR cannot be

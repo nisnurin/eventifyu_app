@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
@@ -44,8 +44,9 @@ class AppSegmentedControl<T> extends StatelessWidget {
                     height: AppSizes.touchTarget,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      gradient:
-                          entry.key == selected ? AppColors.brandGradient : null,
+                      gradient: entry.key == selected
+                          ? AppColors.brandGradient
+                          : null,
                       borderRadius: BorderRadius.circular(AppRadius.sm + 2),
                     ),
                     child: Text(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/utils/feedback.dart';
@@ -27,7 +27,8 @@ class AddToCalendarButton extends StatelessWidget {
       if (r.added == 0) {
         showSnack('Already in your Google Calendar');
       } else if (r.alreadyThere == 0) {
-        showSnack('Added ${r.added} event${r.added == 1 ? '' : 's'} to Google Calendar');
+        showSnack(
+            'Added ${r.added} event${r.added == 1 ? '' : 's'} to Google Calendar');
       } else {
         showSnack('Added ${r.added}, ${r.alreadyThere} were already there');
       }

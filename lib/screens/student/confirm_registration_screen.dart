@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/routes.dart';
@@ -61,7 +61,8 @@ class ConfirmRegistrationScreen extends StatelessWidget {
     if (event == null || user == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.event_busy, title: 'Event not found'),
+        body:
+            const EmptyState(icon: Icons.event_busy, title: 'Event not found'),
       );
     }
 
@@ -146,7 +147,9 @@ class ConfirmRegistrationScreen extends StatelessWidget {
       ),
       bottomNavigationBar: BottomActionBar(
         child: AppButton(
-          label: event.isFull ? 'Confirm - join waiting list' : 'Confirm registration',
+          label: event.isFull
+              ? 'Confirm - join waiting list'
+              : 'Confirm registration',
           isLoading: busy,
           onPressed: complete ? () => _confirm(context, event, user) : null,
         ),

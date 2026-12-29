@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../algorithms/recommendation_engine.dart';
@@ -54,7 +54,8 @@ class EventDetailScreen extends StatelessWidget {
     }
 
     final distance = location.distanceKmTo(event);
-    final hasActiveReg = reg != null && reg.status != RegistrationStatus.cancelled;
+    final hasActiveReg =
+        reg != null && reg.status != RegistrationStatus.cancelled;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Event details')),
@@ -79,7 +80,7 @@ class EventDetailScreen extends StatelessWidget {
                 color: AppColors.primaryDark,
               ),
               if (hasActiveReg)
-                StatusBadge.registration(reg!.status)
+                StatusBadge.registration(reg.status)
               else
                 StatusBadge.capacity(event),
             ],
@@ -115,7 +116,8 @@ class EventDetailScreen extends StatelessWidget {
                       icon: Icons.map_outlined,
                       variant: AppButtonVariant.text,
                       expand: false,
-                      onPressed: () => runGuarded(() => location.openInMaps(event)),
+                      onPressed: () =>
+                          runGuarded(() => location.openInMaps(event)),
                     ),
                   ),
                 DetailRow(
@@ -206,7 +208,8 @@ class _WhyRecommended extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.recommend_outlined, color: AppColors.primary, size: 20),
+              const Icon(Icons.recommend_outlined,
+                  color: AppColors.primary, size: 20),
               const SizedBox(width: AppSpacing.sm),
               Text('${AppFormat.percent(scored.score)} match for you',
                   style: AppText.subtitle),

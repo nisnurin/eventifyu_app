@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Colour tokens taken from the Evenro event-booking template (orange accent,
 /// charcoal buttons, off-white canvas).

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
@@ -51,7 +51,8 @@ class EmptyState extends StatelessWidget {
             Text(title, style: AppText.title, textAlign: TextAlign.center),
             if (message != null) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text(message!, style: AppText.bodyMuted, textAlign: TextAlign.center),
+              Text(message!,
+                  style: AppText.bodyMuted, textAlign: TextAlign.center),
             ],
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: AppSpacing.lg),

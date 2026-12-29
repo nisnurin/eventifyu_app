@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../algorithms/timetable_generator.dart';
@@ -61,7 +61,9 @@ class _TimetableTabState extends State<TimetableTab> {
     // Group entries by calendar day (entries are already sorted by time).
     final byDay = <DateTime, List<TimetableEntry>>{};
     for (final entry in timetable.entries) {
-      byDay.putIfAbsent(AppFormat.dateOnly(entry.event.startTime), () => []).add(entry);
+      byDay
+          .putIfAbsent(AppFormat.dateOnly(entry.event.startTime), () => [])
+          .add(entry);
     }
 
     return SafeArea(
@@ -99,50 +101,52 @@ class _TimetableTabState extends State<TimetableTab> {
                 : loadError != null
                     ? ErrorState(message: ErrorMessages.from(loadError))
                     : timetable.entries.isEmpty
-                ? ListView(
-                    children: [
-                      const SizedBox(height: AppSpacing.xxl),
-                      EmptyState(
-                        icon: Icons.event_available_outlined,
-                        title: hasPreferences
-                            ? 'Nothing to suggest yet'
-                            : 'Tell us what you like',
-                        message: hasPreferences
-                            ? 'No upcoming events fit your free time without clashing. Add more time slots or check back later.'
-                            : 'Choose your interests and free time to get a personalised timetable.',
-                        actionLabel: 'Edit interests and free time',
-                        onAction: () => Navigator.pushNamed(
-                            context, AppRoutes.profileSetup),
-                      ),
-                      _SkippedSection(skipped: timetable.skipped),
-                    ],
-                  )
-                : ListView(
-                    padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.xl),
-                    children: [
-                      for (final day in byDay.entries) ...[
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: AppSpacing.md),
-                          child: Text(AppFormat.dayHeader(day.key),
-                              style: AppText.title),
-                        ),
-                        for (final entry in day.value)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                            child: _EntryTile(
-                              entry: entry,
-                              selected: !_deselected.contains(entry.event.id),
-                              onToggle: (v) => setState(() => v
-                                  ? _deselected.remove(entry.event.id)
-                                  : _deselected.add(entry.event.id)),
-                            ),
+                        ? ListView(
+                            children: [
+                              const SizedBox(height: AppSpacing.xxl),
+                              EmptyState(
+                                icon: Icons.event_available_outlined,
+                                title: hasPreferences
+                                    ? 'Nothing to suggest yet'
+                                    : 'Tell us what you like',
+                                message: hasPreferences
+                                    ? 'No upcoming events fit your free time without clashing. Add more time slots or check back later.'
+                                    : 'Choose your interests and free time to get a personalised timetable.',
+                                actionLabel: 'Edit interests and free time',
+                                onAction: () => Navigator.pushNamed(
+                                    context, AppRoutes.profileSetup),
+                              ),
+                              _SkippedSection(skipped: timetable.skipped),
+                            ],
+                          )
+                        : ListView(
+                            padding: const EdgeInsets.fromLTRB(
+                                AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.xl),
+                            children: [
+                              for (final day in byDay.entries) ...[
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: AppSpacing.md),
+                                  child: Text(AppFormat.dayHeader(day.key),
+                                      style: AppText.title),
+                                ),
+                                for (final entry in day.value)
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: AppSpacing.md),
+                                    child: _EntryTile(
+                                      entry: entry,
+                                      selected:
+                                          !_deselected.contains(entry.event.id),
+                                      onToggle: (v) => setState(() => v
+                                          ? _deselected.remove(entry.event.id)
+                                          : _deselected.add(entry.event.id)),
+                                    ),
+                                  ),
+                              ],
+                              _SkippedSection(skipped: timetable.skipped),
+                            ],
                           ),
-                      ],
-                      _SkippedSection(skipped: timetable.skipped),
-                    ],
-                  ),
           ),
           if (toAdd.isNotEmpty)
             SizedBox(
@@ -218,7 +222,8 @@ class _SkippedSection extends StatelessWidget {
           horizontal: AppSpacing.lg, vertical: AppSpacing.md),
       child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
-        title: Text('Not suggested (${skipped.length})', style: AppText.subtitle),
+        title:
+            Text('Not suggested (${skipped.length})', style: AppText.subtitle),
         subtitle: Text('Why some events were left out', style: AppText.caption),
         children: [
           for (final s in skipped.take(10))

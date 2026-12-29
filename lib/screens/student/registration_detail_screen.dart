@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -44,7 +44,8 @@ class RegistrationDetailScreen extends StatelessWidget {
       isDestructive: true,
     );
     if (!confirmed) return;
-    await runGuarded(() => regs.cancel(reg), successMessage: 'Registration cancelled');
+    await runGuarded(() => regs.cancel(reg),
+        successMessage: 'Registration cancelled');
   }
 
   @override
@@ -77,7 +78,8 @@ class RegistrationDetailScreen extends StatelessWidget {
               children: [
                 StatusBadge.registration(r.status),
                 const SizedBox(height: AppSpacing.md),
-                Text(r.eventTitle, style: AppText.headline.copyWith(fontSize: 22)),
+                Text(r.eventTitle,
+                    style: AppText.headline.copyWith(fontSize: 22)),
                 const SizedBox(height: AppSpacing.sm),
                 DetailRow(
                   icon: Icons.calendar_today_outlined,
@@ -94,7 +96,9 @@ class RegistrationDetailScreen extends StatelessWidget {
                   label: 'Location',
                   value: r.eventVenue,
                 ),
-                DetailRow(label: 'Registered as', value: '${r.userName}  -  ${r.studentId}'),
+                DetailRow(
+                    label: 'Registered as',
+                    value: '${r.userName}  -  ${r.studentId}'),
                 if (r.attendedAt != null)
                   DetailRow(
                     icon: Icons.verified_outlined,
@@ -106,7 +110,7 @@ class RegistrationDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           if (r.status == RegistrationStatus.waitlisted)
-            _Notice(
+            const _Notice(
               icon: Icons.hourglass_top,
               color: AppColors.warning,
               text:
@@ -114,7 +118,8 @@ class RegistrationDetailScreen extends StatelessWidget {
             )
           else if (r.hasTicket)
             QrTicketCard(data: r.qrData),
-          if (r.status == RegistrationStatus.attended && !r.certificateReady) ...[
+          if (r.status == RegistrationStatus.attended &&
+              !r.certificateReady) ...[
             const SizedBox(height: AppSpacing.lg),
             const _Notice(
               icon: Icons.workspace_premium_outlined,
@@ -147,7 +152,8 @@ class RegistrationDetailScreen extends StatelessWidget {
                 label: 'Download certificate',
                 icon: Icons.download_rounded,
                 isLoading: regsProvider.isBusy,
-                onPressed: () => runGuarded(() => regsProvider.downloadCertificate(r)),
+                onPressed: () =>
+                    runGuarded(() => regsProvider.downloadCertificate(r)),
               ),
             )
           : null,

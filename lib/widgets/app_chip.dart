@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
@@ -48,7 +48,8 @@ class AppChip extends StatelessWidget {
                         size: 16, color: fg),
                     const SizedBox(width: AppSpacing.xs + 2),
                   ],
-                  Text(label, style: AppText.caption.copyWith(color: fg, fontSize: 13)),
+                  Text(label,
+                      style: AppText.caption.copyWith(color: fg, fontSize: 13)),
                 ],
               ),
             ),

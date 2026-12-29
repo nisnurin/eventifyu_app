@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/errors/error_messages.dart';
@@ -61,23 +61,24 @@ class _MyEventsTabState extends State<MyEventsTab> {
                 : regs.error != null
                     ? ErrorState(message: ErrorMessages.from(regs.error!))
                     : list.isEmpty
-                    ? EmptyState(
-                        icon: Icons.confirmation_number_outlined,
-                        title: _filter == _Filter.upcoming
-                            ? 'No upcoming events'
-                            : 'No past events yet',
-                        message: _filter == _Filter.upcoming
-                            ? 'Register for an event and your ticket will appear here.'
-                            : 'Events you attended will be listed here with your certificates.',
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.xl),
-                        itemCount: list.length,
-                        separatorBuilder: (_, __) =>
-                            const SizedBox(height: AppSpacing.md),
-                        itemBuilder: (_, i) => _RegistrationTile(reg: list[i]),
-                      ),
+                        ? EmptyState(
+                            icon: Icons.confirmation_number_outlined,
+                            title: _filter == _Filter.upcoming
+                                ? 'No upcoming events'
+                                : 'No past events yet',
+                            message: _filter == _Filter.upcoming
+                                ? 'Register for an event and your ticket will appear here.'
+                                : 'Events you attended will be listed here with your certificates.',
+                          )
+                        : ListView.separated(
+                            padding: const EdgeInsets.fromLTRB(
+                                AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.xl),
+                            itemCount: list.length,
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: AppSpacing.md),
+                            itemBuilder: (_, i) =>
+                                _RegistrationTile(reg: list[i]),
+                          ),
           ),
         ],
       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -90,8 +90,16 @@ class _EventFormScreenState extends State<EventFormScreen> {
   @override
   void dispose() {
     for (final c in [
-      _title, _description, _venue, _lat, _lng, _capacity, _imageUrl,
-      _dateText, _startText, _endText,
+      _title,
+      _description,
+      _venue,
+      _lat,
+      _lng,
+      _capacity,
+      _imageUrl,
+      _dateText,
+      _startText,
+      _endText,
     ]) {
       c.dispose();
     }
@@ -122,7 +130,8 @@ class _EventFormScreenState extends State<EventFormScreen> {
   Future<void> _pickTime({required bool isStart}) async {
     final picked = await showTimePicker(
       context: context,
-      initialTime: (isStart ? _start : _end) ?? const TimeOfDay(hour: 9, minute: 0),
+      initialTime:
+          (isStart ? _start : _end) ?? const TimeOfDay(hour: 9, minute: 0),
     );
     if (picked == null) return;
     setState(() {
@@ -152,12 +161,15 @@ class _EventFormScreenState extends State<EventFormScreen> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     if (_date == null || _start == null || _end == null) {
-      showSnack('Please choose the date, start time and end time.', isError: true);
+      showSnack('Please choose the date, start time and end time.',
+          isError: true);
       return;
     }
 
-    final start = DateTime(_date!.year, _date!.month, _date!.day, _start!.hour, _start!.minute);
-    final end = DateTime(_date!.year, _date!.month, _date!.day, _end!.hour, _end!.minute);
+    final start = DateTime(
+        _date!.year, _date!.month, _date!.day, _start!.hour, _start!.minute);
+    final end = DateTime(
+        _date!.year, _date!.month, _date!.day, _end!.hour, _end!.minute);
     if (!end.isAfter(start)) {
       showSnack('End time must be after the start time.', isError: true);
       return;
@@ -170,7 +182,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
     final capacity = int.parse(_capacity.text.trim());
     if (_isEdit && capacity < _existing!.registeredCount) {
       showSnack(
-        'Capacity cannot be lower than the ${_existing!.registeredCount} seats already taken.',
+        'Capacity cannot be lower than the ${_existing.registeredCount} seats already taken.',
         isError: true,
       );
       return;
@@ -227,7 +239,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
     );
     if (!confirmed) return;
     final ok = await runGuarded(
-      () => organizer.deleteEvent(_existing!.id),
+      () => organizer.deleteEvent(_existing.id),
       successMessage: 'Event deleted',
     );
     if (ok) navigator.popUntil((r) => r.isFirst);
@@ -236,8 +248,8 @@ class _EventFormScreenState extends State<EventFormScreen> {
   @override
   Widget build(BuildContext context) {
     final busy = context.select<OrganizerProvider, bool>((p) => p.isBusy);
-    final locating =
-        context.select<LocationProvider, bool>((p) => p.status == LocationStatus.loading);
+    final locating = context.select<LocationProvider, bool>(
+        (p) => p.status == LocationStatus.loading);
 
     return Scaffold(
       appBar: AppBar(title: Text(_isEdit ? 'Edit event' : 'Create event')),
@@ -278,7 +290,8 @@ class _EventFormScreenState extends State<EventFormScreen> {
             ),
             const SizedBox(height: AppSpacing.xl),
             const SectionHeader('Topics',
-                subtitle: 'Students with these interests will see this event first'),
+                subtitle:
+                    'Students with these interests will see this event first'),
             MultiChipSelector(
               options: Interests.list,
               selected: _tags,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
@@ -24,10 +24,14 @@ class StatusBadge extends StatelessWidget {
     switch (status) {
       case RegistrationStatus.registered:
         return const StatusBadge(
-            label: 'Registered', icon: Icons.check_circle, color: AppColors.success);
+            label: 'Registered',
+            icon: Icons.check_circle,
+            color: AppColors.success);
       case RegistrationStatus.waitlisted:
         return const StatusBadge(
-            label: 'Waiting list', icon: Icons.hourglass_top, color: AppColors.warning);
+            label: 'Waiting list',
+            icon: Icons.hourglass_top,
+            color: AppColors.warning);
       case RegistrationStatus.attended:
         return const StatusBadge(
             label: 'Attended', icon: Icons.verified, color: AppColors.info);

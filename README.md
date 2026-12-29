@@ -3,12 +3,11 @@
 **Personalized Campus Event Recommendations and Smart Timetable Generation**
 Group CDCS2704B2 - UiTM Terengganu - Flutter + Firebase + Provider
 
-| Member | Student ID |
-|---|---|
-| Nurin Nisrina binti Syazwan Wirdani | 2024643144 |
-| Adilah binti Na'am | 2024269304 |
-| Nursyarika binti Ahmad Jais | 2024650922 |
-| Naif Fudail bin Kamalulbahrin | 2024220206 |
+**Member**
+Nurin Nisrina binti Syazwan Wirdani -
+Adilah binti Na'am -
+Nursyarika binti Ahmad Jais -
+Naif Fudail bin Kamalulbahrin
 
 ## Read this first (honest status)
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -22,7 +22,8 @@ class SplashScreen extends StatelessWidget {
               children: [
                 const AppLogo(size: 52),
                 const SizedBox(width: AppSpacing.md),
-                Text('EventifyU', style: AppText.headline.copyWith(fontSize: 32)),
+                Text('EventifyU',
+                    style: AppText.headline.copyWith(fontSize: 32)),
               ],
             ),
             const Spacer(flex: 4),

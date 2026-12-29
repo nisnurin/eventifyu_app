@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/errors/error_messages.dart';
@@ -56,8 +56,11 @@ class DashboardTab extends StatelessWidget {
             : provider.error != null
                 ? ErrorState(message: ErrorMessages.from(provider.error!))
                 : ListView(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.lg,
-                        AppSpacing.lg, AppSpacing.lg, 96 /* room for the FAB */),
+                    padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                        96 /* room for the FAB */),
                     children: [
                       Text('Dashboard', style: AppText.headline),
                       Text('Manage events, attendance and certificates',
@@ -97,12 +100,14 @@ class DashboardTab extends StatelessWidget {
                         const EmptyState(
                           icon: Icons.event_note_outlined,
                           title: 'No events yet',
-                          message: 'Tap "Create event" to publish your first event.',
+                          message:
+                              'Tap "Create event" to publish your first event.',
                         )
                       else
                         for (final e in events)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                            padding:
+                                const EdgeInsets.only(bottom: AppSpacing.md),
                             child: EventCard(
                               event: e,
                               badge: e.hasEnded(now)

@@ -34,27 +34,37 @@ class CertificateService {
             mainAxisAlignment: pw.MainAxisAlignment.center,
             children: [
               pw.Text('EVENTIFYU',
-                  style: pw.TextStyle(
-                      fontSize: 16, color: purple, fontWeight: pw.FontWeight.bold)),
+                  style: const pw.TextStyle(
+                      fontSize: 16,
+                      color: purple,
+                      fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 12),
               pw.Text('CERTIFICATE OF PARTICIPATION',
-                  style: pw.TextStyle(
-                      fontSize: 28, color: dark, fontWeight: pw.FontWeight.bold)),
+                  style: const pw.TextStyle(
+                      fontSize: 28,
+                      color: dark,
+                      fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 28),
-              pw.Text('This is to certify that', style: const pw.TextStyle(fontSize: 14)),
+              pw.Text('This is to certify that',
+                  style: const pw.TextStyle(fontSize: 14)),
               pw.SizedBox(height: 10),
               pw.Text(reg.userName.toUpperCase(),
-                  style: pw.TextStyle(
-                      fontSize: 26, color: purple, fontWeight: pw.FontWeight.bold)),
+                  style: const pw.TextStyle(
+                      fontSize: 26,
+                      color: purple,
+                      fontWeight: pw.FontWeight.bold)),
               pw.Text('${reg.studentId}  |  ${reg.faculty}',
                   style: const pw.TextStyle(fontSize: 12)),
               pw.SizedBox(height: 14),
-              pw.Text('has successfully attended', style: const pw.TextStyle(fontSize: 14)),
+              pw.Text('has successfully attended',
+                  style: const pw.TextStyle(fontSize: 14)),
               pw.SizedBox(height: 10),
               pw.Text(reg.eventTitle,
                   textAlign: pw.TextAlign.center,
-                  style: pw.TextStyle(
-                      fontSize: 22, color: dark, fontWeight: pw.FontWeight.bold)),
+                  style: const pw.TextStyle(
+                      fontSize: 22,
+                      color: dark,
+                      fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 6),
               pw.Text('${AppFormat.date(reg.eventStart)}  |  ${reg.eventVenue}',
                   style: const pw.TextStyle(fontSize: 12)),
@@ -63,7 +73,8 @@ class CertificateService {
                   style: const pw.TextStyle(fontSize: 12)),
               pw.SizedBox(height: 4),
               pw.Text('Certificate no: ${reg.id.hashCode.abs()}',
-                  style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
+                  style: const pw.TextStyle(
+                      fontSize: 9, color: PdfColors.grey700)),
             ],
           ),
         ),

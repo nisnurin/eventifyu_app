@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Spacing / radius / size tokens (4-pt grid).
 /// Using tokens instead of magic numbers = consistent rhythm (HCI: consistency).
@@ -35,6 +35,7 @@ class AppSizes {
   /// Minimum touch target (Material = 48dp, Apple HIG = 44pt).
   /// The Figma had ~32dp icons/chips; we enforce 48.
   static const double minTouch = 48;
+
   /// Smallest tappable height we allow on chips and segments.
   static const double touchTarget = 44;
   static const double buttonHeight = 52;
